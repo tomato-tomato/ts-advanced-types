@@ -1,0 +1,16 @@
+{
+  "name": "ts-advanced-types",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test src/runtime/pick.test.ts",
+    "demo": "tsx src/main.ts"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "tsx": "4.23.15",
+    "typescript": "6.0.3"
+  }
+}
