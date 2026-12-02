@@ -17,3 +17,16 @@ export type {
 } from "./distributive.js";
 
 export type { MyParameters, MyReturnType, MyAwaited } from "./builtins.js";
+
+export type { DeepPartial, PickByValue, Mutable } from "./mapped.js";
+
+export type {
+	PascalCase,
+	Handler,
+	EventHandlers,
+	RouteParams,
+	RouteHandlers,
+} from "./template.js";
+
+export { handle, assertNever } from "../types/ui-event.js";
+export type { EventMap, EventName, UiEvent } from "../types/ui-event.js";
