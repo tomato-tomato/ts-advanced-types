@@ -2,3 +2,18 @@
 //
 // 待写：从 generics / assert / conditional / distributive / builtins 重新导出。
 // 注意 export 与 export type 的分工：pick、pluck 是值，其余是类型。
+export { pick, pluck } from "./generics.js";
+export type { Box, DefaultBox, EventBox } from "./generics.js";
+
+export type { Equal, Expect } from "./assert.js";
+
+export type { FirstArg, ElementType, UnwrapPromise } from "./conditional.js";
+
+export type {
+	StringsOnly,
+	StringsOnlyNoDist,
+	MyExclude,
+	MyNonNullable,
+} from "./distributive.js";
+
+export type { MyParameters, MyReturnType, MyAwaited } from "./builtins.js";
