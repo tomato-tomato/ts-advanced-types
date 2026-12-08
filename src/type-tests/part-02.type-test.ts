@@ -74,7 +74,7 @@ type _nn1 = Expect<Equal<NonNullable<unknown>, {}>>;
 type _nn2 = Expect<Equal<Exclude<unknown, null | undefined>, unknown>>;
 
 type _u1 = Expect<
-	Equal<UiEvent["type"], "text" | "toolCall" | "error" | "done">
+	Equal<UiEvent["type"], "text" | "toolCall" | "error" | "done" | "reasoning">
 >;
 type _u2 = Expect<
 	Equal<EventMap["done"]["reason"], "stop" | "length" | "abort">

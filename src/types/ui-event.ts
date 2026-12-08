@@ -3,6 +3,7 @@ export type EventMap = {
 	toolCall: { name: string; args: Record<string, unknown> };
 	error: { message: string; retryable: boolean };
 	done: { reason: "stop" | "length" | "abort" };
+	reasoning: { text: string };
 };
 
 export type EventName = keyof EventMap;
@@ -29,6 +30,8 @@ export function handle(evt: UiEvent): string {
 			return evt.retryable ? `可重试：${evt.message}` : `失败：${evt.message}`;
 		case "done":
 			return `结束：${evt.reason}`;
+		case "reasoning":
+			return `原因：${evt.text}`;
 		default:
 			return assertNever(evt);
 	}
