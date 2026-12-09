@@ -30,3 +30,14 @@ export type {
 
 export { handle, assertNever } from "../types/ui-event.js";
 export type { EventMap, EventName, UiEvent } from "../types/ui-event.js";
+
+export {
+	EVENT_NAMES,
+	assertIsUiEvent,
+	isEventName,
+	isUiEvent,
+} from "./guards.js";
+
+export type { UnionToIntersection } from "./variance.js";
+
+export type { IsAny, IsNever, IsUnknown } from "./special.js";
