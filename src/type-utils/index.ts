@@ -41,3 +41,31 @@ export {
 export type { UnionToIntersection } from "./variance.js";
 
 export type { IsAny, IsNever, IsUnknown } from "./special.js";
+
+export type {
+	AnthropicEvent,
+	OllamaChunk,
+	OpenAiChunk,
+	Provider,
+	RawByProvider,
+} from "../types/wire.js";
+
+export {
+	STREAM_EVENT_NAMES,
+	isStreamEventName,
+} from "../types/stream-event.js";
+export type {
+	FinishReason,
+	StreamEvent,
+	StreamEventMap,
+	StreamEventName,
+} from "../types/stream-event.js";
+
+export {
+	anthropicNormalizer,
+	ollamaNormalizer,
+	openAiNormalizer,
+} from "./normalize.js";
+export type { Normalizer } from "./normalize.js";
+
+export { ParseError, parseChunk } from "./parse-chunk.js";
