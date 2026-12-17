@@ -1,7 +1,3 @@
-// 4.1 把工具接起来：四个模块都写完之后，在这里汇总导出。
-//
-// 待写：从 generics / assert / conditional / distributive / builtins 重新导出。
-// 注意 export 与 export type 的分工：pick、pluck 是值，其余是类型。
 export { pick, pluck } from "./generics.js";
 export type { Box, DefaultBox, EventBox } from "./generics.js";
 
@@ -44,9 +40,12 @@ export type { IsAny, IsNever, IsUnknown } from "./special.js";
 
 export type {
 	AnthropicEvent,
+	DashScopeChunk,
+	DeepSeekChunk,
 	OllamaChunk,
 	OpenAiChunk,
 	Provider,
+	QwenCompatChunk,
 	RawByProvider,
 } from "../types/wire.js";
 
@@ -64,8 +63,14 @@ export type {
 export {
 	anthropicNormalizer,
 	ollamaNormalizer,
+	openAiCompatibleNormalizer,
 	openAiNormalizer,
 } from "./normalize.js";
-export type { Normalizer } from "./normalize.js";
+export type { Normalizer, OpenAiCompatibleProvider } from "./normalize.js";
+
+export { deepseekNormalizer } from "./normalize-deepseek.js";
+export { qwenCompatNormalizer } from "./normalize-qwen-compat.js";
+export { dashScopeNormalizer } from "./normalize-qwen-native.js";
+export { cumulativeToDelta } from "./normalize-cumulative.js";
 
 export { ParseError, parseChunk } from "./parse-chunk.js";
