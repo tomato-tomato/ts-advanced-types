@@ -32,9 +32,14 @@ const OLLAMA_DONE: Record<"stop" | "load" | "unload", FinishReason> = {
 	unload: "stop",
 };
 
-export function openAiNormalizer(): Normalizer<OpenAiChunk> {
+// OpenAI 兼容家族： OpenAI 与 Qwen 兼容模式形状逐字相同，之差 provider 标签
+// 把变迁做成参数，就不必抄第二份适配器
+export type OpenAiCompatibleProvider = "openai" | "qwen";
+
+export function openAiCompatibleNormalizer(
+	provider: OpenAiCompatibleProvider,
+): Normalizer<OpenAiChunk> {
 	let started = false;
-	const provider: Provider = "openai";
 	return (chunk) => {
 		const out: StreamEvent[] = [];
 		if (!started) {
@@ -56,6 +61,7 @@ export function openAiNormalizer(): Normalizer<OpenAiChunk> {
 					provider,
 					reason: OPENAI_FINISH[choice.finish_reason],
 				});
+				continue;
 			}
 
 			const call = choice.delta.tool_calls?.[0];
@@ -86,6 +92,10 @@ export function openAiNormalizer(): Normalizer<OpenAiChunk> {
 		}
 		return out;
 	};
+}
+
+export function openAiNormalizer(): Normalizer<OpenAiChunk> {
+	return openAiCompatibleNormalizer("openai");
 }
 
 export function anthropicNormalizer(): Normalizer<AnthropicEvent> {

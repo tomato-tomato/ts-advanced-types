@@ -1,6 +1,6 @@
 // 三家 provider 的“线上形状”（wire format）。只保留归一化用得到的字段，
 // 真实响应还有 system_fingerprint / logprobs / images 之类的字段，本课不读。
-export type Provider = "openai" | "anthropic" | "ollama" | "deepseek";
+export type Provider = "openai" | "anthropic" | "ollama" | "deepseek" | "qwen";
 
 // OpenAI Chat Completions: onject 恒为 ”chat.completion.chunk“, 内容在 choices[].delta 里
 export type OpenAiChunk = {
@@ -22,6 +22,9 @@ export type OpenAiChunk = {
 	// 只有请求里带 include_usage: true 时才会在末尾出现，那时 choices 是空数组
 	usage?: { prompt_tokens: number; completion_tokens: number } | null;
 };
+
+// Qwen 兼容模式： 与 OpenAI 逐字相同，不需要新类型
+export type QwenCompatChunk = OpenAiChunk;
 
 // Anthropic：每个事件自带 type 字段，生命周期比 OpenAI 多（start / stop / delta）。
 export type AnthropicEvent =
@@ -108,4 +111,5 @@ export type RawByProvider = {
 	anthropic: AnthropicEvent;
 	ollama: OllamaChunk;
 	deepseek: DeepSeekChunk;
+	qwen: QwenCompatChunk;
 };
