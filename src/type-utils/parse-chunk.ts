@@ -50,6 +50,9 @@ function readProvider(o: Record<string, unknown>): Provider {
 		case "openai":
 		case "anthropic":
 		case "ollama":
+		case "deepseek":
+		case "qwen":
+		case "qwen-native"
 			return v;
 		default:
 			throw new ParseError(`未知 provider：${v}`, o);
