@@ -4,14 +4,15 @@ import type { Provider } from "./wire.js";
 // / toolUse（要求调工具）/ error（出错中断）。
 export type FinishReason = "stop" | "length" | "toolUse" | "error";
 
-// 八种事件的载荷，不含 type 与 provider —— 那两个字段由下面的映射统一注入。
+// 九种事件的载荷，不含 type 与 provider —— 那两个字段由下面的映射统一注入。
 // ping 不带载荷，所以是 {}（它表示“没有字段要读”，不是精确的空对象类型）。
 export type StreamEventMap = {
 	start: { model: string; id: string };
 	text: { text: string };
+	reasoning: { text: string };
 	toolCall: { index: number; id: string; name: string };
 	toolArgs: { index: number; delta: string };
-	usage: { inputTokens: number; outputTokens: number };
+	usage: { inputTokens: number; outputTokens: number; cachedTokens?: number };
 	done: { reason: FinishReason };
 	error: { message: string; retryable: boolean };
 	ping: {};
@@ -29,6 +30,7 @@ export type StreamEvent = {
 export const STREAM_EVENT_NAMES = [
 	"start",
 	"text",
+	"reasoning",
 	"toolCall",
 	"toolArgs",
 	"usage",

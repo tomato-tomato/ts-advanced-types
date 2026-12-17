@@ -1,6 +1,6 @@
 // 三家 provider 的“线上形状”（wire format）。只保留归一化用得到的字段，
 // 真实响应还有 system_fingerprint / logprobs / images 之类的字段，本课不读。
-export type Provider = "openai" | "anthropic" | "ollama";
+export type Provider = "openai" | "anthropic" | "ollama" | "deepseek";
 
 // OpenAI Chat Completions: onject 恒为 ”chat.completion.chunk“, 内容在 choices[].delta 里
 export type OpenAiChunk = {
@@ -78,9 +78,34 @@ export type OllamaChunk = {
 	eval_count?: number;
 };
 
+export type DeepSeekChunk = {
+	id: string;
+	object: "chat.completion.chunk";
+	model: string;
+	choices: {
+		index: number;
+		delta: { content?: string; reasoning_content?: string };
+		finish_reason:
+			| "stop"
+			| "length"
+			| "tool_calls"
+			| "content_filter" // 内容安全过滤。触发安全风控或内容审查机制
+			| "insufficient_system_resource" // 服务端算力不足或系统繁忙
+			| "aborted" // 生成过程被中止
+			| null;
+	}[];
+	usage?: {
+		prompt_tokens: number;
+		completion_tokens: number;
+		prompt_cache_hit_tokens: number;
+		prompt_cache_miss_tokens: number;
+	} | null;
+};
+
 // provider 名 → 该家的 raw 形状。归一化函数靠它取参数类型。
 export type RawByProvider = {
 	openai: OpenAiChunk;
 	anthropic: AnthropicEvent;
 	ollama: OllamaChunk;
+	deepseek: DeepSeekChunk;
 };

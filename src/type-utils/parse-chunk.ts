@@ -88,6 +88,8 @@ export function parseChunk(raw: unknown): StreamEvent {
 			};
 		case "text":
 			return { type, provider, text: readString(o, "text") };
+		case "reasoning":
+			return { type, provider, text: readString(o, "text") };
 		case "toolCall":
 			return {
 				type,
@@ -103,13 +105,18 @@ export function parseChunk(raw: unknown): StreamEvent {
 				index: readNumber(o, "index"),
 				delta: readString(o, "delta"),
 			};
-		case "usage":
-			return {
+		case "usage": {
+			const usage: Extract<StreamEvent, { type: "usage" }> = {
 				type,
 				provider,
 				inputTokens: readNumber(o, "inputTokens"),
 				outputTokens: readNumber(o, "outputTokens"),
 			};
+			if (o["cachedTokens"] !== undefined) {
+				usage.cachedTokens = readNumber(o, "cachedTokens");
+			}
+			return usage;
+		}
 		case "done":
 			return { type, provider, reason: readFinishReason(o) };
 		case "error":

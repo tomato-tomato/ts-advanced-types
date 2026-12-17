@@ -26,6 +26,7 @@ type cases = [
 			StreamEventName,
 			| "start"
 			| "text"
+			| "reasoning"
 			| "toolCall"
 			| "toolArgs"
 			| "usage"
